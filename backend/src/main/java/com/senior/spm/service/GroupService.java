@@ -9,10 +9,9 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.senior.spm.controller.dto.BindToolResponse;
-import com.senior.spm.controller.dto.GroupDetailResponse;
+import com.senior.spm.controller.response.BindToolResponse;
+import com.senior.spm.controller.response.GroupDetailResponse;
 import com.senior.spm.controller.response.GroupSummaryResponse;
-import com.senior.spm.entity.AdvisorRequest;
 import com.senior.spm.entity.AdvisorRequest.RequestStatus;
 import com.senior.spm.entity.GroupMembership;
 import com.senior.spm.entity.GroupMembership.MemberRole;
@@ -371,7 +370,7 @@ public class GroupService {
      *   <li>Checks student is not already in another group</li>
      *   <li>Validates group has not reached maximum team size (current members + pending invitations)</li>
      *   <li>Creates membership atomically as MEMBER role</li>
-     *   <li>Auto-denies all other PENDING invitations for this student</li>
+     *   <li>Auto-denies all PENDING invitations for this student</li>
      * </ul>
      * <p>
      * All operations are executed within a single @Transactional block to ensure atomicity.
@@ -408,11 +407,11 @@ public class GroupService {
         // 4. Check max team size (current members + pending outbound invitations)
         long currentMembers = groupMembershipRepository.countByGroupId(groupId);
         long pendingInvitations = groupInvitationRepository.countByGroupIdAndStatus(
-            groupId, 
+            groupId,
             com.senior.spm.entity.GroupInvitation.InvitationStatus.PENDING
         );
         long totalCount = currentMembers + pendingInvitations;
-        
+
         int maxTeamSize = termConfigService.getMaxTeamSize();
         if (totalCount >= maxTeamSize) {
             throw new BusinessRuleException("Group has reached maximum team size");
@@ -426,8 +425,8 @@ public class GroupService {
         membership.setJoinedAt(LocalDateTime.now(ZoneId.of("UTC")));
         groupMembershipRepository.save(membership);
 
-        // 6. Auto-deny all PENDING invitations for this student (excluding this group if any existed)
-        groupInvitationRepository.autoDenyOtherPendingInvitations(student.getId(), groupId);
+        // 6. Auto-deny all PENDING invitations for this student
+        groupInvitationRepository.autoDenyAllPendingByInviteeId(student.getId());
 
         return toGroupDetailResponse(group, null);
     }
