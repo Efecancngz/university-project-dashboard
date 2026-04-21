@@ -6,6 +6,12 @@
 import { useAuthStore } from '~/stores/auth';
 import type { GroupDetailResponse, CreateGroupResponse, CreateGroupRequest } from '~/types/group';
 import type { AdvisorRequestItem, AdvisorRequestDetail, AdvisorRespondResponse } from '~/types/advisor';
+import type {
+  Committee,
+  CommitteeDetail,
+  CreateCommitteeRequest,
+  AssignCommitteeProfessorsRequest,
+} from '~/types/committee';
 
 export interface ApiError {
   status: number;
@@ -640,6 +646,33 @@ export function useApiClient() {
     );
   }
 
+  async function createCommittee(data: CreateCommitteeRequest, token?: string): Promise<Committee> {
+    return apiCall<Committee>("/committees", "POST", data, token);
+  }
+
+  async function fetchCommittees(
+    token?: string,
+    termId?: string
+  ): Promise<Committee[]> {
+    const query = termId ? `?termId=${encodeURIComponent(termId)}` : "";
+    return apiCall<Committee[]>(`/committees${query}`, "GET", undefined, token);
+  }
+
+  async function fetchCommitteeDetail(
+    committeeId: string,
+    token?: string,
+  ): Promise<CommitteeDetail> {
+    return apiCall<CommitteeDetail>(`/committees/${encodeURIComponent(committeeId)}`, "GET", undefined, token);
+  }
+
+  async function assignCommitteeProfessors(
+    committeeId: string,
+    data: AssignCommitteeProfessorsRequest,
+    token?: string,
+  ): Promise<void> {
+    await apiCall<null>(`/committees/${encodeURIComponent(committeeId)}/professors`, "POST", data, token);
+  }
+
   return {
     getAuthToken,
     loginFaculty,
@@ -685,5 +718,9 @@ export function useApiClient() {
     sendGroupInvitation,
     fetchGroupInvitations,
     cancelGroupInvitation,
+    createCommittee,
+    fetchCommittees,
+    fetchCommitteeDetail,
+    assignCommitteeProfessors,
   };
 }
