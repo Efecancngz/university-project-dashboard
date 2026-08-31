@@ -28,14 +28,19 @@ repo's issue/PR history:
 - [#133](https://github.com/SE3318-Spring-2025-2026/senior-app-6/issues/133) — bugfix: JIRA bind endpoint returning 422 for valid tokens
 - [#328](https://github.com/SE3318-Spring-2025-2026/senior-app-6/issues/328) — final documentation pass, syncing docs with the as-built system and OpenAPI contract
 
-I also contributed a large share of the process/architecture diagrams during
-the design phase before implementation started — diagram edits weren't
-tracked as individual GitHub issues/PRs, but the specific files are on
-record in [ROLE-Efecan.md](ROLE-Efecan.md) (see
-[docs/diagrams/2dfd_lvl0.drawio](docs/diagrams/2dfd_lvl0.drawio) and
-[docs/red_dfd/process2_dfd_lvl1.drawio](docs/red_dfd/process2_dfd_lvl1.drawio)
-for examples). That file has the full role/contribution breakdown the team
-used internally — see it for more detail than fits here.
+The team split into two sub-teams for the design/documentation phase (Red
+and Blue). On the Red side, process diagrams and docs were generally owned
+by the team lead (Demir) and me — that work isn't tracked as individual
+GitHub issues/PRs the way the backend work above is, but the files are on
+record under [docs/red_dfd/](docs/red_dfd/) (e.g.
+[dfd_lvl0.drawio](docs/red_dfd/dfd_lvl0.drawio),
+[process2_dfd_lvl1.drawio](docs/red_dfd/process2_dfd_lvl1.drawio),
+[process5_dfd_lvl1.drawio](docs/red_dfd/process5_dfd_lvl1.drawio),
+[process7_dfd_lvl1.drawio](docs/red_dfd/process7_dfd_lvl1.drawio)) and the
+Red-side process docs ([docs/phase1_2.md](docs/phase1_2.md),
+[docs/process5/](docs/process5/), [docs/process7/](docs/process7/)).
+[ROLE-Efecan.md](ROLE-Efecan.md) has the fuller role/contribution
+breakdown the team used internally.
 
 ## Requirements Specification
 
