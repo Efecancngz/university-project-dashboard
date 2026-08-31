@@ -28,11 +28,14 @@ repo's issue/PR history:
 - [#133](https://github.com/SE3318-Spring-2025-2026/senior-app-6/issues/133) — bugfix: JIRA bind endpoint returning 422 for valid tokens
 - [#328](https://github.com/SE3318-Spring-2025-2026/senior-app-6/issues/328) — final documentation pass, syncing docs with the as-built system and OpenAPI contract
 
-I also did substantial work on the process/architecture diagrams during the
-design phase before implementation started — that work isn't attributable
-to a specific issue or PR (it happened in shared design docs before the
-repo's issue tracking took over), so it isn't linked above, but it's a real
-part of what I contributed to this project.
+I also contributed a large share of the process/architecture diagrams during
+the design phase before implementation started — diagram edits weren't
+tracked as individual GitHub issues/PRs, but the specific files are on
+record in [ROLE-Efecan.md](ROLE-Efecan.md) (see
+[docs/diagrams/2dfd_lvl0.drawio](docs/diagrams/2dfd_lvl0.drawio) and
+[docs/red_dfd/process2_dfd_lvl1.drawio](docs/red_dfd/process2_dfd_lvl1.drawio)
+for examples). That file has the full role/contribution breakdown the team
+used internally — see it for more detail than fits here.
 
 ## Requirements Specification
 
